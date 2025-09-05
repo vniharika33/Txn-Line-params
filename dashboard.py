@@ -33,6 +33,44 @@ def plot_current_magnitude(Gamma, beta, I_plus=1, z_max=10, num_points=1000):
     ax.legend()
     st.pyplot(fig)
 
+def plot_voltage_waveform(Gamma, beta, V_plus=1, z_max=10, num_points=1000):
+    """
+    Plots the sinusoidal standing wave for voltage: Re[V(z)]
+    """
+    z = np.linspace(0, z_max, num_points)
+    phi = np.angle(Gamma)
+    mag = np.abs(Gamma)
+
+    V_z = V_plus * (np.cos(beta * z) + mag * np.cos(beta * z + phi))
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.plot(z, V_z, label='Re[V(z)]', color='purple')
+    ax.set_xlabel("Distance along line (z) [m]")
+    ax.set_ylabel("Voltage V(z)")
+    ax.set_title("Sinusoidal Standing Wave for Voltage")
+    ax.grid(True)
+    ax.legend()
+    st.pyplot(fig)
+
+def plot_current_waveform(Gamma, beta, I_plus=1, z_max=10, num_points=1000):
+    """
+    Plots the sinusoidal standing wave for current: Re[I(z)]
+    """
+    z = np.linspace(0, z_max, num_points)
+    phi = np.angle(Gamma)
+    mag = np.abs(Gamma)
+
+    I_z = I_plus * (np.cos(beta * z) - mag * np.cos(beta * z + phi))
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.plot(z, I_z, label='Re[I(z)]', color='green')
+    ax.set_xlabel("Distance along line (z) [m]")
+    ax.set_ylabel("Current I(z)")
+    ax.set_title("Sinusoidal Standing Wave for Current")
+    ax.grid(True)
+    ax.legend()
+    st.pyplot(fig)
+
 # 🔹 Dashboard Title
 st.title("Transmission Line Parameter Predictor")
 
@@ -78,5 +116,9 @@ try:
         plot_voltage_magnitude(Gamma, beta)
     if st.button("Plot Standing Current Magnitude Wave"):
         plot_current_magnitude(Gamma, beta)
+    if st.button("Plot Sinusoidal Voltage Waveform"):
+        plot_voltage_waveform(Gamma, beta)
+    if st.button("Plot Sinusoidal Current Waveform"):
+        plot_current_waveform(Gamma, beta)
 except:
     st.warning("Model file not found. Please train and save your model as 'multi_model.pkl'.")
